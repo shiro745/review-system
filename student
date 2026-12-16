@@ -1,0 +1,12 @@
+<?php
+class Student {
+  private $subjects = array("科目1","科目2","科目3");
+  
+  public function subjects() {
+    return $this->subjects;
+  }
+  public function vote() {
+    return "vote:response";
+  }
+}
+?>
