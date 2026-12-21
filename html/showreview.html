@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>レビュー表示</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- <<boundary>> ShowReview：レビュー表示画面 -->
+    <main class="screen">
+      <h1>レビュー：<span id="title"></span></h1>
+      <div id="text" class="review-box"></div>
+      <div class="actions">
+        <!-- 「閉じる」 → ShowReviewCtrl.close() -->
+        <a class="button" href="review_view.php?action=close">閉じる</a>
+        <!-- 「編集」 → ShowReviewCtrl.edit(id)。href は controller が id 付きで設定する -->
+        <a id="edit" class="button" href="review_view.php?action=edit">編集</a>
+      </div>
+    </main>
+  </body>
+</html>

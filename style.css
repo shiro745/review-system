@@ -1,0 +1,115 @@
+/* 全画面共通のデザイン（画面設計.pdf に合わせる）
+   色を変えるときは :root の値だけを直す */
+:root {
+  --button: #4472c4;        /* ボタンの青 */
+  --button-dark: #2f5597;   /* ボタンの枠・押したとき */
+  --has-review: #e00000;    /* 「レビューあり」の赤 */
+  --text: #000000;
+  --line: #000000;
+  --placeholder: #6b6b6b;
+  --background: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Yu Gothic UI", "Hiragino Sans", "Meiryo", "Noto Sans CJK JP", sans-serif;
+  line-height: 1.6;
+}
+
+/* 画面の枠 */
+.screen {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 1.8rem;
+  line-height: 1.3;
+}
+
+/* ボタン（a タグと button タグで同じ見た目にする） */
+.button {
+  display: inline-block;
+  min-width: 120px;
+  padding: 12px 20px;
+  border: 1px solid var(--button-dark);
+  border-radius: 10px;
+  background: var(--button);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover { background: var(--button-dark); }
+
+.button:focus-visible,
+.subject-list a:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #f0a020;
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+/* 科目一覧表示画面 */
+.subject-list {
+  margin: 0 0 32px;
+  padding-left: 1.5em;
+  font-size: 1.5rem;
+}
+
+.subject-list li { margin: 4px 0; }
+
+.subject-list a {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.has-review {
+  margin-left: 0.5em;
+  color: var(--has-review);
+}
+
+/* レビュー表示画面・レビュー作成画面の本文の枠（同じ大きさにそろえる） */
+.review-box {
+  display: block;
+  width: 100%;
+  min-height: 360px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  font-size: 1.2rem;
+  white-space: pre-wrap;      /* 入力された改行をそのまま表示する */
+  overflow-wrap: anywhere;
+}
+
+textarea.review-box { resize: vertical; }
+
+textarea::placeholder { color: var(--placeholder); }
+
+/* スマホ幅 */
+@media (max-width: 480px) {
+  h1 { font-size: 1.4rem; }
+  .subject-list { font-size: 1.15rem; }
+  .review-box { min-height: 240px; }
+  .button { min-width: 100px; }
+}
