@@ -15,13 +15,13 @@ $action = $_GET['action'] ?? 'new';
 
 if ($action === 'new') {
     $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
-    if (!in_array($id, $student->subjects(), true)) {
+    if (!in_array($id, $student->Subjects(), true)) {
         http_response_code(400);
         exit('科目IDが正しくありません。');
     }
-    $ctrl->new($id);
+    $ctrl->New($id);
 } elseif ($action === 'cancel') {
-    $ctrl->cancel();
+    $ctrl->Cancel();
 } elseif ($action === 'save') {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Allow: POST');
@@ -31,11 +31,11 @@ if ($action === 'new') {
 
     $id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT);
     $text = $_POST['text'] ?? null;
-    if (!in_array($id, $student->subjects(), true) || !is_string($text)) {
+    if (!in_array($id, $student->Subjects(), true) || !is_string($text)) {
         http_response_code(400);
         exit('科目またはレビューの入力が正しくありません。');
     }
-    $ctrl->save($id, $text);
+    $ctrl->Save($id, $text);
 } else {
     http_response_code(400);
     exit('操作が正しくありません。');

@@ -15,7 +15,7 @@ class Subject
     /**
      * 科目IDから科目名を返す
      */
-    public function getTitle(int $id): string
+    public function GetTitle(int $id): string
     {
         return self::TITLES[$id] ?? '(不明な科目)';
     }

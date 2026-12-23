@@ -14,20 +14,20 @@ $action = $_GET['action'] ?? 'show';
 
 // 閉じる場合は科目IDを使わずに一覧に戻る。
 if ($action === 'close') {
-    $ctrl->close();
+    $ctrl->Close();
     exit;
 }
 
 $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
-if (!in_array($id, $student->subjects(), true)) {
+if (!in_array($id, $student->Subjects(), true)) {
     http_response_code(400);
     exit('科目IDが正しくありません。');
 }
 
 if ($action === 'show') {
-    $ctrl->show($id);
+    $ctrl->Show($id);
 } elseif ($action === 'edit') {
-    $ctrl->edit($id);
+    $ctrl->Edit($id);
 } else {
     http_response_code(400);
     exit('操作が正しくありません。');

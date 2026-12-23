@@ -19,10 +19,10 @@ class Subject
 
     /**
      * 全科目のデータ（科目名は画面設計に合わせる）
-     * id は Student::subjects() が返す値と合わせる
+     * id は Student::Subjects() が返す値と合わせる
      * @return Subject[]
      */
-    private static function all(): array
+    private static function All(): array
     {
         return [
             new Subject(101, 'インターネット技術'),
@@ -35,12 +35,12 @@ class Subject
 
     /**
      * 科目IDから科目名を返す（クラス図で下線付き = static）
-     * Subject::getTitle($id) と $subject->getTitle($id) のどちらでも呼べる
+     * Subject::GetTitle($id) と $subject->GetTitle($id) のどちらでも呼べる
      * 該当する科目がなければ空文字を返す
      */
-    public static function getTitle(int $id): string
+    public static function GetTitle(int $id): string
     {
-        foreach (self::all() as $s) {
+        foreach (self::All() as $s) {
             if ($s->id === $id) {
                 return $s->title;
             }

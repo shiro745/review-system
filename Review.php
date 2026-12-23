@@ -14,12 +14,12 @@ class Review {
     }
 
     // レビュー文章の取得
-    public function getText(): string {
+    public function GetText(): string {
         return $this->text;
     }
 
     // レビュー文章の設定・更新
-    public function setText(string $text): void {
+    public function SetText(string $text): void {
         $this->text = $text;
     }
 }

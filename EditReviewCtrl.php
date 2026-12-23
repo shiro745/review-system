@@ -18,32 +18,32 @@ class EditReviewCtrl
     }
 
     // 新規作成：科目名を取得し、レビュー作成画面を表示する。
-    public function new(int $id): void
+    public function New(int $id): void
     {
-        $title = Subject::getTitle($id);
+        $title = Subject::GetTitle($id);
         $screen = new EditReview($id, $title, '');
-        $screen->show();
+        $screen->Show();
     }
 
     // 修正：科目名と保存済みのレビューを取得し、編集画面を表示する。
-    public function edit(int $id): void
+    public function Edit(int $id): void
     {
-        $title = Subject::getTitle($id);
-        $text = $this->student->getReviewText($id);
+        $title = Subject::GetTitle($id);
+        $text = $this->student->GetReviewText($id);
         $screen = new EditReview($id, $title, $text);
-        $screen->show();
+        $screen->Show();
     }
 
     // 保存：Student を通してレビューを更新した後、科目一覧に戻る。
-    public function save(int $id, string $text): void
+    public function Save(int $id, string $text): void
     {
-        $this->student->setReviewText($id, $text);
-        $this->subjectListCtrl->showList();
+        $this->student->SetReviewText($id, $text);
+        $this->subjectListCtrl->ShowList();
     }
 
     // キャンセル：レビューを変更せずに科目一覧に戻る。
-    public function cancel(): void
+    public function Cancel(): void
     {
-        $this->subjectListCtrl->showList();
+        $this->subjectListCtrl->ShowList();
     }
 }

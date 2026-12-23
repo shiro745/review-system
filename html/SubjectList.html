@@ -4,7 +4,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>履修科目一覧</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Style.css">
   </head>
   <body>
     <!-- <<boundary>> SubjectList：科目一覧表示画面 -->
@@ -12,8 +12,8 @@
       <h1>履修科目一覧</h1>
       <!-- SubjectList が科目ごとに li を追加する -->
       <ul id="subjects" class="subject-list"></ul>
-      <!-- 「再読込」 → SubjectListCtrl.showList() -->
-      <form class="actions" action="index.php" method="get">
+      <!-- 「再読込」 → SubjectListCtrl.ShowList() -->
+      <form class="actions" action="Index.php" method="get">
         <input type="hidden" name="action" value="list">
         <button class="button" type="submit">再読込</button>
       </form>

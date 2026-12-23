@@ -7,7 +7,7 @@
 -    <style>
 -        .has-review { color: red; margin-left: 0.5em; }
 -    </style>
-+    <link rel="stylesheet" href="style.css">
++    <link rel="stylesheet" href="Style.css">
  </head>
  <body>
 +<main class="screen">
@@ -16,13 +16,13 @@
 +    <ul class="subject-list">
  <?php foreach ($this->subjects as $id => $s): ?>
  <?php   if ($s['hasReview']): ?>
-         <!-- レビューあり → show(id) -->
+         <!-- レビューあり → Show(id) -->
 @@ -55,10 +54,11 @@
      </ul>
  
-     <!-- 「再読込」 → showList() -->
--    <form action="index.php" method="get">
-+    <form class="actions" action="index.php" method="get">
+     <!-- 「再読込」 → ShowList() -->
+-    <form action="Index.php" method="get">
++    <form class="actions" action="Index.php" method="get">
          <input type="hidden" name="action" value="list">
 -        <button type="submit">再読込</button>
 +        <button class="button" type="submit">再読込</button>

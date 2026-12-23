@@ -26,43 +26,43 @@ class SubjectListCtrl
     /**
      * 一覧を表示する
      */
-    public function showList(): void
+    public function ShowList(): void
     {
-        // 1. Student.subjects() : int[] で履修科目IDを受け取る
-        $ids = $this->student->subjects();
+        // 1. Student.Subjects() : int[] で履修科目IDを受け取る
+        $ids = $this->student->Subjects();
 
         $subjects = [];
         foreach ($ids as $id) {
-            // 2. IDごとに Subject.getTitle(id) : String で科目名を受け取る
-            $title = $this->subject->getTitle($id);
+            // 2. IDごとに Subject.GetTitle(id) : String で科目名を受け取る
+            $title = $this->subject->GetTitle($id);
 
-            // （補足）レビューの有無を Review.hasReview(id) で判定する
+            // （補足）レビューの有無を Review.HasReview(id) で判定する
             $subjects[$id] = [
                 'title'     => $title,
-                'hasReview' => $this->review->hasReview($id),
+                'hasReview' => $this->review->HasReview($id),
             ];
         }
 
         // 3. 集めた科目名で SubjectList を生成して表示する
         $view = new SubjectList($subjects);
-        $view->display();
+        $view->Display();
     }
 
     /**
      * レビュー表示画面へ移動する
      */
-    public function show(int $id): void
+    public function Show(int $id): void
     {
-        header('Location: review_view.php?id=' . $id);
+        header('Location: ReviewView.php?id=' . $id);
         exit;
     }
 
     /**
      * レビュー作成画面へ移動する
      */
-    public function new(int $id): void
+    public function New(int $id): void
     {
-        header('Location: review_edit.php?id=' . $id);
+        header('Location: ReviewEdit.php?id=' . $id);
         exit;
     }
 }

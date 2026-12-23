@@ -13,12 +13,12 @@ class Student
         }
     }
 
-    public function getReviewText(int $id): string
+    public function GetReviewText(int $id): string
     {
         return $_SESSION['reviews'][$id] ?? '';
     }
 
-    public function setReviewText(int $id, string $text): void
+    public function SetReviewText(int $id, string $text): void
     {
         $_SESSION['reviews'][$id] = $text;
     }
@@ -27,7 +27,7 @@ class Student
      * 履修科目IDの一覧を返す
      * @return int[]
      */
-    public function subjects(): array
+    public function Subjects(): array
     {
         return [101, 102, 103, 104];
     }

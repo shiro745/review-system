@@ -8,7 +8,7 @@ class Review
     /**
      * 指定した科目にレビューがあるか
      */
-    public function hasReview(int $id): bool
+    public function HasReview(int $id): bool
     {
         $text = $_SESSION['reviews'][$id] ?? '';
         return preg_match('/\S/u', $text) === 1;

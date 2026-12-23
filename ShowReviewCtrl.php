@@ -23,23 +23,23 @@ class ShowReviewCtrl
     }
 
     // レビュー表示：科目名とレビュー本文を取得し、レビュー表示画面を表示する。(sd 2)
-    public function show(int $id): void
+    public function Show(int $id): void
     {
-        $title = Subject::getTitle($id);
-        $text = $this->student->getReviewText($id);
+        $title = Subject::GetTitle($id);
+        $text = $this->student->GetReviewText($id);
         $screen = new ShowReview($id, $title, $text);
-        $screen->show();
+        $screen->Show();
     }
 
     // 編集：EditReviewCtrl に処理を渡して、レビュー作成・編集画面を表示する。(sd 4)
-    public function edit(int $id): void
+    public function Edit(int $id): void
     {
-        $this->editReviewCtrl->edit($id);
+        $this->editReviewCtrl->Edit($id);
     }
 
     // 閉じる：SubjectListCtrl に処理を渡して、科目一覧画面に戻る。(sd 4)
-    public function close(): void
+    public function Close(): void
     {
-        $this->subjectListCtrl->showList();
+        $this->subjectListCtrl->ShowList();
     }
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/common.php';
+require_once __DIR__ . '/Common.php';
 
 class EditReview
 {
@@ -19,17 +19,17 @@ class EditReview
     }
 
     // レビュー作成・編集画面を表示する。
-    public function show(): void
+    public function Show(): void
     {
-        $doc = load_html(__DIR__ . '/html/editreview.html');
-        set_text(get_by_id($doc, 'title'), $this->title);
+        $doc = LoadHtml(__DIR__ . '/html/EditReview.html');
+        SetText(GetById($doc, 'title'), $this->title);
 
         // 保存時に科目IDも送信できるように、非表示の入力欄に設定する。
-        set_attr(get_by_id($doc, 'subject-id'), 'value', (string)$this->id);
+        SetAttr(GetById($doc, 'subject-id'), 'value', (string)$this->id);
 
         // 新規作成時は空欄にし、修正時は保存済みの本文を入れる。
-        set_text(get_by_id($doc, 'text'), $this->text);
+        SetText(GetById($doc, 'text'), $this->text);
 
-        show_html($doc);
+        ShowHtml($doc);
     }
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/common.php';
+require_once __DIR__ . '/Common.php';
 
 class ShowReview
 {
@@ -19,15 +19,15 @@ class ShowReview
     }
 
     // レビュー表示画面を表示する。
-    public function show(): void
+    public function Show(): void
     {
-        $doc = load_html(__DIR__ . '/html/showreview.html');
-        set_text(get_by_id($doc, 'title'), $this->title);
-        set_text(get_by_id($doc, 'text'), $this->text);
+        $doc = LoadHtml(__DIR__ . '/html/ShowReview.html');
+        SetText(GetById($doc, 'title'), $this->title);
+        SetText(GetById($doc, 'text'), $this->text);
 
-        // 「編集」リンクの href に科目IDを付ける（review_view.php?action=edit&id=〇〇）
-        set_attr(get_by_id($doc, 'edit'), 'href', 'review_view.php?action=edit&id=' . $this->id);
+        // 「編集」リンクの href に科目IDを付ける（ReviewView.php?action=edit&id=〇〇）
+        SetAttr(GetById($doc, 'edit'), 'href', 'ReviewView.php?action=edit&id=' . $this->id);
 
-        show_html($doc);
+        ShowHtml($doc);
     }
 }

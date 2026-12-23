@@ -1,7 +1,7 @@
 
 <?php
 
-require_once __DIR__ . "/review.php";
+require_once __DIR__ . "/Review.php";
 
 class Student {
 
@@ -37,12 +37,12 @@ class Student {
     }
 
     // 履修済み科目IDの一覧を取得
-    public function subjects(): array {
+    public function Subjects(): array {
         return $this->subjects;
     }
 
     // 指定された科目のレビュー文章を取得
-    public function getReviewText(int $id): string {
+    public function GetReviewText(int $id): string {
 
         // レビューが存在しない場合
         if (!isset($this->reviews[$id])) {
@@ -50,11 +50,11 @@ class Student {
         }
 
         // Reviewクラスから文章を取得
-        return $this->reviews[$id]->getText();
+        return $this->reviews[$id]->GetText();
     }
 
     // 指定された科目のレビュー文章を保存・更新
-    public function setReviewText(int $id, string $text): void {
+    public function SetReviewText(int $id, string $text): void {
 
         // 履修していない科目の場合
         if (!in_array($id, $this->subjects, true)) {
@@ -67,6 +67,6 @@ class Student {
         }
 
         // Reviewクラスの文章を更新
-        $this->reviews[$id]->setText($text);
+        $this->reviews[$id]->SetText($text);
     }
 }
