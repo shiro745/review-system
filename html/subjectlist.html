@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>履修科目一覧</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- <<boundary>> SubjectList：科目一覧表示画面 -->
+    <main class="screen">
+      <h1>履修科目一覧</h1>
+      <!-- SubjectList が科目ごとに li を追加する -->
+      <ul id="subjects" class="subject-list"></ul>
+      <!-- 「再読込」 → SubjectListCtrl.showList() -->
+      <form class="actions" action="index.php" method="get">
+        <input type="hidden" name="action" value="list">
+        <button class="button" type="submit">再読込</button>
+      </form>
+    </main>
+  </body>
+</html>

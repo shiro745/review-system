@@ -1,0 +1,33 @@
+--- SubjectList.orig.php	2026-12-21 14:24:14.060941317 +0900
++++ SubjectList.php	2026-12-21 14:24:14.090880233 +0900
+@@ -31,13 +31,12 @@
+ <head>
+     <meta charset="UTF-8">
+     <title>履修科目一覧</title>
+-    <style>
+-        .has-review { color: red; margin-left: 0.5em; }
+-    </style>
++    <link rel="stylesheet" href="style.css">
+ </head>
+ <body>
++<main class="screen">
+     <h1>履修科目一覧</h1>
+-    <ul>
++    <ul class="subject-list">
+ <?php foreach ($this->subjects as $id => $s): ?>
+ <?php   if ($s['hasReview']): ?>
+         <!-- レビューあり → show(id) -->
+@@ -55,10 +54,11 @@
+     </ul>
+ 
+     <!-- 「再読込」 → showList() -->
+-    <form action="index.php" method="get">
++    <form class="actions" action="index.php" method="get">
+         <input type="hidden" name="action" value="list">
+-        <button type="submit">再読込</button>
++        <button class="button" type="submit">再読込</button>
+     </form>
++</main>
+ </body>
+ </html>
+ <?php

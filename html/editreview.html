@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>レビュー作成</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- <<boundary>> EditReview：レビュー作成画面 -->
+    <main class="screen">
+      <h1>レビュー：<span id="title"></span></h1>
+      <!-- 「保存」 → EditReviewCtrl.save(id, text) -->
+      <form action="review_edit.php?action=save" method="post">
+        <!-- value は controller が科目IDを設定する -->
+        <input id="subject-id" type="hidden" name="id" value="">
+        <!-- 修正のときは controller が保存済みの文章を入れる -->
+        <textarea id="text" class="review-box" name="text" rows="10" placeholder="ここにレビューを入力してください" aria-label="レビュー"></textarea>
+        <div class="actions">
+          <button class="button" type="submit">保存</button>
+          <!-- 「キャンセル」 → EditReviewCtrl.cancel() -->
+          <a class="button" href="review_edit.php?action=cancel">キャンセル</a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
