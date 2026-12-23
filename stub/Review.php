@@ -13,6 +13,6 @@ class Review
      */
     public function hasReview(int $id): bool
     {
-        return in_array($id, self::REVIEWED_IDS, true);
+        return isset($_SESSION['reviews'][$id]) || in_array($id, self::REVIEWED_IDS, true);
     }
 }

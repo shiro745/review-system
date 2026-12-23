@@ -7,7 +7,7 @@
  */
 require_once __DIR__ . '/SubjectList.php';
 require_once __DIR__ . '/stub/Student.php';   // 本物ができたら読み込み先を差し替える
-require_once __DIR__ . '/stub/Subject.php';
+require_once __DIR__ . '/Subject.php';
 require_once __DIR__ . '/stub/Review.php';
 
 class SubjectListCtrl
@@ -16,9 +16,9 @@ class SubjectListCtrl
     private Subject $subject;
     private Review $review;
 
-    public function __construct()
+    public function __construct(?Student $student = null)
     {
-        $this->student = new Student();
+        $this->student = $student ?? new Student();
         $this->subject = new Subject();
         $this->review  = new Review();
     }
