@@ -1,18 +1,16 @@
 <?php
 /**
  * <<entity>> Review（動作確認用の仮クラス）
- * 本物は他メンバーが実装する。データは固定。
+ * セッションに保存されたレビュー本文から有無を判定する。
  */
 class Review
 {
-    /** レビューが存在する科目ID */
-    private const REVIEWED_IDS = [101, 103];
-
     /**
      * 指定した科目にレビューがあるか
      */
     public function hasReview(int $id): bool
     {
-        return isset($_SESSION['reviews'][$id]) || in_array($id, self::REVIEWED_IDS, true);
+        $text = $_SESSION['reviews'][$id] ?? '';
+        return preg_match('/\S/u', $text) === 1;
     }
 }
